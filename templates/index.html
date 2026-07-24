@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>California House Price Predictor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="bg-shape shape1"></div>
+  <div class="bg-shape shape2"></div>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h1>🏡 California House Price Predictor</h1>
+        <p>Linear Regression model &middot; enter the details below</p>
+      </div>
+
+      <form method="POST" action="/">
+        <div class="grid">
+          {% for col in columns %}
+          <div class="field">
+            <label for="{{ col }}">{{ col }}</label>
+            <input type="number" step="any" id="{{ col }}" name="{{ col }}" required
+                   placeholder="Enter {{ col }}"
+                   value="{{ values.get(col, '') }}">
+          </div>
+          {% endfor %}
+        </div>
+
+        <button type="submit">Predict Price</button>
+      </form>
+
+      {% if prediction is not none %}
+      <div class="result">
+        <div class="result-label">Estimated Median House Value</div>
+        <div class="result-value">${{ "{:,.0f}".format(prediction) }}</div>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>
